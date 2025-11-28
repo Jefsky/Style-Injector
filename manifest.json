@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Style Injector - 网页样式自定义",
+  "version": "2.1",
+  "author": "Jefsky",
+  "description": "随意改变网页上任意元素的样式，支持自定义CSS",
+  "permissions": ["scripting", "activeTab", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/logo.svg"
+  },
+  "icons": {
+    "128": "icons/logo.svg"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

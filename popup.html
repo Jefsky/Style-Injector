@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 280px;
+      padding: 20px;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff;
+      text-align: center;
+    }
+    
+    h1 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    
+    p {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    
+    .main-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background-color: #228be6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 10px;
+    }
+    
+    .main-btn:hover {
+      background-color: #1c7ed6;
+    }
+    
+    .main-btn.picking {
+      background-color: #fa5252;
+    }
+
+    .secondary-btn {
+      background: none;
+      border: 1px solid #dee2e6;
+      color: #495057;
+      padding: 8px;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    
+    .secondary-btn:hover {
+      background-color: #f8f9fa;
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #868e96;
+    }
+
+    .rule-list-header {
+      margin: 20px 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      color: #495057;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 5px;
+    }
+
+    .rule-list {
+      max-height: 200px;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .rule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8f9fa;
+      border: 1px solid #eee;
+      padding: 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .rule-selector {
+      font-family: monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 140px;
+      color: #333;
+    }
+
+    .rule-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+
+    .icon-btn:hover { opacity: 1; }
+    .btn-edit:hover { color: #228be6; }
+    .btn-toggle:hover { color: #40c057; }
+    .btn-delete:hover { color: #fa5252; }
+
+    .empty-state {
+      color: #adb5bd;
+      font-style: italic;
+      font-size: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>网页整容助手</h1>
+  <p>0代码基础，点击即可修改样式</p>
+  
+  <button id="togglePickBtn" class="main-btn">🖱️ 开始选取元素</button>
+  <button id="clearRulesBtn" class="secondary-btn">🗑️ 清除本页所有修改</button>
+  
+  <div class="rule-list-header">已修改的元素</div>
+  <div id="ruleList" class="rule-list">
+    <div class="empty-state">暂无修改记录</div>
+  </div>
+  
+  <div class="status" id="statusMsg">准备就绪</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
