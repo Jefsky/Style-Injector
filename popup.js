@@ -115,5 +115,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     loadRulesList();
+
+    // 获取每日一言
+    function fetchQuote() {
+      const quoteText = document.getElementById('quoteText');
+      const quoteAuthor = document.getElementById('quoteAuthor');
+      const refreshBtn = document.getElementById('refreshQuoteBtn');
+
+      // 防止频繁点击
+      if (refreshBtn.disabled) return;
+      
+      // 旋转动画效果
+      refreshBtn.style.transition = 'transform 0.5s';
+      refreshBtn.style.transform = 'rotate(360deg)';
+      refreshBtn.disabled = true;
+
+      fetch('https://v1-yy.jefsky.com/')
+        .then(response => response.json())
+        .then(data => {
+          if (data && data.hitokoto) {
+            quoteText.textContent = data.hitokoto;
+            // 如果有来源，显示来源，否则留空
+            quoteAuthor.textContent = data.from ? `—— 「${data.from}」` : '';
+          } else {
+            quoteText.textContent = '生活明朗，万物可爱。';
+          }
+        })
+        .catch(err => {
+          console.error('获取鸡汤失败:', err);
+          quoteText.textContent = '生活明朗，万物可爱。'; // 失败兜底
+        })
+        .finally(() => {
+          // 重置按钮状态
+          setTimeout(() => {
+            refreshBtn.style.transform = 'none';
+            refreshBtn.disabled = false;
+          }, 500);
+        });
+    }
+
+    // 绑定事件
+    document.getElementById('refreshQuoteBtn').addEventListener('click', fetchQuote);
+    
+    document.getElementById('jefskyLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      chrome.tabs.create({ url: 'https://www.jefsky.com' });
+    });
+
+    fetchQuote();
   });
 });

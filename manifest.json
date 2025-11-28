@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Style Injector - 网页样式自定义",
-  "version": "2.1",
+  "version": "2.2",
   "author": "Jefsky",
   "description": "随意改变网页上任意元素的样式，支持自定义CSS",
   "permissions": ["scripting", "activeTab", "storage", "tabs"],

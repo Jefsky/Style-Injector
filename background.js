@@ -1,6 +1,6 @@
 // 监听扩展安装事件
 chrome.runtime.onInstalled.addListener((details) => {
-  console.log('Style Injector (v2.1) 已安装');
+  console.log('Style Injector (v2.2) 已安装');
   
   // 初始化存储结构（如果不存在）
   chrome.storage.local.get(['styleRules'], (result) => {
